@@ -9,3 +9,6 @@ __pycache__/
 .DS_Store
 .vscode/
 .idea/
+
+# submission build with teammate (kept local, not published)
+report/report_submission.pdf

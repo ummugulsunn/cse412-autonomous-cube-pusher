@@ -1,6 +1,10 @@
 // CSE412 / BYM412 Robotics — Term project technical report
 // Build:  typst compile main.typ report.pdf
 #let M = json("data/metrics.json")
+// Submission build adds the teammate:  typst compile --input mate="Name Surname" --input mate_id="2306xxxxx" --input mate_role="..." main.typ report_submission.pdf
+#let mate = sys.inputs.at("mate", default: none)
+#let mate_id = sys.inputs.at("mate_id", default: "")
+#let mate_role = sys.inputs.at("mate_role", default: "")
 #let R = M.at("runs")
 #let fmt(x, d: 1) = {
   let v = calc.round(x, digits: d)
@@ -55,9 +59,10 @@
     #v(0.2cm)
     #text(size: 10pt, style: "italic", fill: luma(70))[SLAM, Nav2 navigation and camera-guided cube pushing in Gazebo Harmonic]
     #v(1.2cm)
-    #text(size: 11pt, weight: "bold")[Prepared by:]
+    #text(size: 11pt, weight: "bold")[#if mate == none [Prepared by:] else [Group Members:]]
     #v(0.3cm)
     #text(size: 11pt)[ÜMMÜGÜLSÜN TÜRKMEN 230611056]
+    #if mate != none { v(0.15cm); text(size: 11pt, upper(mate) + " " + mate_id) }
     #v(1.3cm)
     #text(size: 11pt)[*Instructor:* Dr. Öğr. Üyesi Abdurrahman Bayrak]
     #v(0.2cm)
@@ -132,11 +137,12 @@ starts, and only a cube that lies fully inside its correct zone scores.
     [R8], [8-min autonomous mission, full delivery], [`mission.py` state machine, referee (§6, §7)],
   )) <tab:req>
 
-== Contribution
-#figure(caption: [Work carried out in the project.],
+#if mate == none [== Contribution] else [== Team and division of work]
+#figure(caption: if mate == none [Work carried out in the project.] else [Contribution of each team member.],
   table(columns: (auto, 1fr), align: left,
     table.header([Member], [Contribution]),
     [Ümmügülsün Türkmen \ 230611056], [System architecture; robot URDF/Xacro and Gazebo world; SLAM Toolbox and Nav2 configuration; colour detector; mission state machine and push planning; evaluation tooling; VM set-up, integration testing and debugging; technical report.],
+    ..if mate != none { ([#mate \ #mate_id], [#mate_role]) } else { () },
   )) <tab:team>
 
 // ================================================================== 2
