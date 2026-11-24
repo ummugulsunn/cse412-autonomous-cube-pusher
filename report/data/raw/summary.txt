@@ -1,0 +1,4 @@
+run 1: MISSION END after 206.2s; delivered 3/3: green @ 45.7s, red @ 126.5s, blue @ 206.2s
+run 2: MISSION END after 207.8s; delivered 3/3: green @ 39.3s, red @ 133.7s, blue @ 207.8s
+run 3: MISSION END after 199.7s; delivered 3/3: green @ 42.6s, red @ 122.3s, blue @ 199.7s
+ALLDONE

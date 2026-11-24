@@ -1,0 +1,29 @@
+digraph G {
+  rankdir=TB; newrank=true; nodesep=0.25; ranksep=0.42;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff", color="#555555", penwidth=1.1];
+  edge [fontname="Helvetica", fontsize=8, color="#5f6b7a", arrowsize=0.6, fontcolor="#333333"];
+  gzs [label="Gazebo Harmonic\nsensors\n(LiDAR, camera,\nodometry, clock)", fillcolor="#eef3f8", color="#9bb3cc"];
+  bridge [label="ros_gz_bridge", fillcolor="#f5f5f5"];
+  rsp [label="robot_state_publisher\n(static TF)", fillcolor="#f5f5f5"];
+  subgraph cluster_loc { label="Localisation and perception"; fontname="Helvetica-Bold"; fontsize=9; style="rounded,filled"; fillcolor="#eef7ee"; color="#9cc79c";
+    ms [label="map_server"]; amcl [label="amcl"]; det [label="color_detector"]; }
+  subgraph cluster_dec { label="Decision (cube_pusher)"; fontname="Helvetica-Bold"; fontsize=9; style="rounded,filled"; fillcolor="#fdf3e6"; color="#e0b77a";
+    mis [label="mission\nstate machine"]; jud [label="delivery_judge\nreferee, reads gz\nground truth", style="rounded,dashed,filled"]; }
+  subgraph cluster_nav { label="Nav2"; fontname="Helvetica-Bold"; fontsize=9; style="rounded,filled"; fillcolor="#f1eef8"; color="#b3a6d6";
+    bt [label="bt_navigator"]; pl [label="planner_server\nNavFn · global costmap"]; ct [label="controller_server\nRPP · local costmap"]; bh [label="behavior_server\nspin · back-up · wait"]; }
+  gza [label="Gazebo Harmonic\nDiffDrive\nactuation", fillcolor="#eef3f8", color="#9bb3cc"];
+  gzs -> bridge [label="gz transport"];
+  bridge -> rsp [label="/joint_states"];
+  bridge -> amcl [label="/scan, /tf"];
+  ms -> amcl [label="/map"];
+  bridge -> det [label="/camera/image_raw\n/camera/camera_info"];
+  det -> mis [label="/cube_detections/<c>"];
+  amcl -> mis [label="TF map→odom"];
+  mis -> bt [label="navigate_to_pose\n(action)"];
+  mis -> pl [label="/cube_keepout_mask\n(KeepoutFilter)"];
+  mis -> jud [label="/mission/status", style=dotted];
+  bt -> pl; bt -> ct; bt -> bh;
+  ct -> gza [label="/cmd_vel"];
+  mis -> gza [label="/cmd_vel\n(push phase)", style=dashed];
+  {rank=same; ms; amcl; det}
+}

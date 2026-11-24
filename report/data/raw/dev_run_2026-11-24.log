@@ -1,0 +1,46 @@
+[INFO] [delivery_judge-1]: process started with pid [8891]
+waiting for Nav2 (navigate_to_pose) ...
+[t=   0.0s] MISSION START (autonomous, 8 min limit)
+[t=   0.0s] ===== GREEN cube =====
+[t=   0.0s] green: navigating to pre-push pose (-2.18, 0.01, -1 deg), attempt 1
+judge: timer started
+[t=   8.1s] green: camera sees cube at (-1.59, 0.04), estimate was (-1.60, 0.00)
+[t=   8.1s] green: off the push line by 0.12 m, re-navigating
+[t=  11.9s] green: pushing (-1.59, 0.04) -> (2.35, -0.10)
+JUDGE: green delivered at 33.1s (1/3) pos=(2.18,-0.07)
+[t=  38.7s] green: cube now at (2.37, -0.06), 0.05 m from waypoint (seen)
+[t=  38.7s] green: DELIVERED
+[t=  38.7s] ===== RED cube =====
+[t=  38.7s] red: navigating to pre-push pose (-1.88, 1.53, -50 deg), attempt 1
+[t=  56.1s] red: camera sees cube at (-1.60, 1.10), estimate was (-1.60, 1.20)
+[t=  56.3s] red: pushing (-1.60, 1.10) -> (-0.75, 0.20)
+[t=  68.7s] red: cube now at (-0.78, 0.18), 0.03 m from waypoint (seen)
+[t=  68.7s] red: navigating to pre-push pose (-1.35, 0.28, -10 deg), attempt 1
+[t=  85.0s] red: camera sees cube at (-0.83, 0.16), estimate was (-0.78, 0.18)
+[t=  85.1s] red: pushing (-0.83, 0.16) -> (1.60, -0.25)
+[t= 103.7s] red: cube now at (1.62, -0.21), 0.04 m from waypoint (seen)
+[t= 103.7s] red: navigating to pre-push pose (1.39, -0.64, 62 deg), attempt 1
+[t= 114.3s] red: camera sees cube at (1.58, -0.14), estimate was (1.62, -0.21)
+[t= 114.6s] red: pushing (1.58, -0.14) -> (2.35, 1.15)
+JUDGE: red delivered at 122.5s (2/3) pos=(2.29,1.00)
+[t= 128.0s] red: cube now at (2.34, 1.18), 0.03 m from waypoint (seen)
+[t= 128.0s] red: DELIVERED
+[t= 128.0s] ===== BLUE cube =====
+[t= 128.0s] blue: navigating to pre-push pose (-1.88, -1.53, 50 deg), attempt 1
+[t= 148.3s] blue: camera sees cube at (-1.56, -1.15), estimate was (-1.60, -1.20)
+[t= 148.3s] blue: pushing (-1.56, -1.15) -> (-0.75, -0.20)
+[t= 160.6s] blue: cube now at (-0.78, -0.18), 0.03 m from waypoint (seen)
+[t= 160.6s] blue: navigating to pre-push pose (-1.36, -0.10, -8 deg), attempt 1
+[t= 167.5s] blue: camera sees cube at (-0.79, -0.16), estimate was (-0.78, -0.18)
+[t= 167.6s] blue: pushing (-0.79, -0.16) -> (1.60, -0.50)
+[t= 186.0s] blue: cube now at (1.61, -0.47), 0.03 m from waypoint (seen)
+[t= 186.0s] blue: navigating to pre-push pose (1.25, -0.14, -42 deg), attempt 1
+[t= 192.5s] blue: camera sees cube at (1.53, -0.59), estimate was (1.61, -0.47)
+[t= 192.5s] blue: off the push line by 0.16 m, re-navigating
+[t= 197.8s] blue: pushing (1.53, -0.59) -> (2.35, -1.15)
+JUDGE: blue delivered at 202.5s (3/3) pos=(2.20,-0.99)
+[t= 208.3s] blue: cube now at (2.38, -1.11), 0.05 m from waypoint (seen)
+[t= 208.4s] blue: DELIVERED
+[t= 208.4s] MISSION END after 208.4s; delivered 3/3: green @ 38.7s, red @ 128.0s, blue @ 208.4s
+[ERROR] [delivery_judge-1]: process has died [pid 8891, exit code -9, cmd '/home/ummugulsun/cse412_ws/install/cube_pusher/lib/cube_pusher/delivery_judge --ros-args --params-file /tmp/launch_params_vusw1qst'].
+

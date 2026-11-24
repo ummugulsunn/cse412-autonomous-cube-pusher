@@ -1,0 +1,11 @@
+# colcon
+cse412_ws/build/
+cse412_ws/install/
+cse412_ws/log/
+# python
+__pycache__/
+*.pyc
+# os / editors
+.DS_Store
+.vscode/
+.idea/

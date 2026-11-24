@@ -1,0 +1,48 @@
+# Mission plan in the arena frame (= map frame after fix_map_origin).
+# Each cube is pushed along straight segments through the listed waypoints
+# (cube-centre positions). Between segments the robot backs off, re-detects the
+# cube with the camera and re-approaches from behind for the next direction.
+#
+#  green: one straight push through both wall gaps.
+#  red / blue: diagonal to the first gap, straight through both gaps, diagonal into target.
+#
+# Wall clearances were checked for the full robot+pusher footprint (see report, Table 3).
+mission:
+  ros__parameters:
+    use_sim_time: true
+    order: ["green", "red", "blue"]
+    initial:
+      red: [-1.6, 1.2]
+      green: [-1.6, 0.0]
+      blue: [-1.6, -1.2]
+    targets:
+      red: [2.35, 1.2]
+      green: [2.35, 0.0]
+      blue: [2.35, -1.2]
+    waypoints:
+      green: [2.35, -0.10]
+      red: [-0.75, 0.20, 1.60, -0.25, 2.35, 1.15]
+      blue: [-0.75, -0.20, 1.60, -0.50, 2.35, -1.15]
+    # geometry (metres)
+    cube_size: 0.18
+    target_size: 0.60
+    hold_offset: 0.335         # base_footprint -> held cube centre
+    staging_gap: 0.15          # default distance between pusher plate and cube at the pre-push pose
+    # per-segment pre-push gaps: the largest value <= 0.25 m for which a full in-place
+    # rotation at the pre-push pose keeps >= 3 cm from every wall (offline geometry check)
+    staging_gaps:
+      green: [0.25]
+      red: [0.10, 0.25, 0.15]
+      blue: [0.10, 0.25, 0.15]
+    backoff: 0.30
+    # speeds
+    approach_speed: 0.12
+    push_speed: 0.20
+    push_slow_speed: 0.08
+    slow_zone: 0.15
+    max_push_w: 0.6
+    # tolerances
+    waypoint_tol: 0.12
+    lateral_abort: 0.20        # abort a push if the base drifts this far off the push line
+    max_attempts: 3
+    mission_time_limit: 480.0

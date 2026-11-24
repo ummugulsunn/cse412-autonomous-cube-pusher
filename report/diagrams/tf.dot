@@ -1,0 +1,11 @@
+digraph T { rankdir=LR; nodesep=0.12; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="Helvetica", fontsize=10, color="#555555"];
+  edge [fontname="Helvetica", fontsize=8, color="#666666", arrowsize=0.6];
+  map -> odom [label=" AMCL (mission)\n SLAM Toolbox (mapping)"];
+  odom -> base_footprint [label=" gz DiffDrive, 30 Hz"];
+  base_footprint -> base_link [label=" static"];
+  base_link -> {chassis pusher lidar_link camera_link caster} [label=" fixed"];
+  base_link -> {left_wheel right_wheel} [label=" continuous\n (/joint_states)"];
+  camera_link -> camera_optical_link;
+  map [fillcolor="#eef7ee"]; odom [fillcolor="#eef3f8"];
+}

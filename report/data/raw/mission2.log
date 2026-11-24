@@ -1,0 +1,48 @@
+[INFO] [launch]: All log files can be found below /home/ummugulsun/.ros/log/2026-11-24-15-55-28-299488-ummugulsun-ros-59106
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [delivery_judge-1]: process started with pid [59118]
+[INFO] [mission-2]: process started with pid [59119]
+[mission-2] [INFO] [1795524929.348452487] [mission]: waiting for Nav2 (navigate_to_pose) ...
+[mission-2] [INFO] [1795524931.408954001] [mission]: [t=   0.0s] MISSION START (autonomous, 8 min limit)
+[mission-2] [INFO] [1795524931.409186626] [mission]: [t=   0.0s] ===== GREEN cube =====
+[mission-2] [INFO] [1795524931.409562208] [mission]: [t=   0.0s] green: navigating to pre-push pose (-2.18, 0.01, -1 deg), attempt 1
+[delivery_judge-1] [INFO] [1795524931.421886390] [delivery_judge]: judge: timer started
+[mission-2] [INFO] [1795524939.670757870] [mission]: [t=   8.0s] green: camera sees cube at (-1.60, 0.06), estimate was (-1.60, 0.00)
+[mission-2] [INFO] [1795524939.671070244] [mission]: [t=   8.0s] green: off the push line by 0.16 m, re-navigating
+[mission-2] [INFO] [1795524944.607687588] [mission]: [t=  12.7s] green: pushing (-1.60, 0.06) -> (2.35, -0.10)
+[delivery_judge-1] [INFO] [1795524967.124639710] [delivery_judge]: JUDGE: green delivered at 33.9s (1/3) pos=(2.22,-0.08)
+[mission-2] [INFO] [1795524972.863689060] [mission]: [t=  39.3s] green: cube now at (2.37, -0.06), 0.04 m from waypoint (seen)
+[mission-2] [INFO] [1795524972.864280267] [mission]: [t=  39.3s] green: DELIVERED
+[mission-2] [INFO] [1795524972.870300797] [mission]: [t=  39.3s] ===== RED cube =====
+[mission-2] [INFO] [1795524972.871501837] [mission]: [t=  39.3s] red: navigating to pre-push pose (-1.88, 1.53, -50 deg), attempt 1
+[mission-2] [INFO] [1795524995.645756340] [mission]: [t=  61.2s] red: camera sees cube at (-1.60, 1.14), estimate was (-1.60, 1.20)
+[mission-2] [INFO] [1795524995.865353327] [mission]: [t=  61.3s] red: pushing (-1.60, 1.14) -> (-0.75, 0.20)
+[mission-2] [INFO] [1795525009.023699080] [mission]: [t=  73.7s] red: cube now at (-0.77, 0.17), 0.04 m from waypoint (seen)
+[mission-2] [INFO] [1795525009.025699243] [mission]: [t=  73.7s] red: navigating to pre-push pose (-1.34, 0.27, -10 deg), attempt 1
+[mission-2] [INFO] [1795525015.992742376] [mission]: [t=  80.1s] red: camera sees cube at (-0.80, 0.19), estimate was (-0.77, 0.17)
+[mission-2] [INFO] [1795525016.093804709] [mission]: [t=  80.2s] red: pushing (-0.80, 0.19) -> (1.60, -0.25)
+[mission-2] [INFO] [1795525035.983389777] [mission]: [t=  98.5s] red: cube now at (1.61, -0.21), 0.05 m from waypoint (seen)
+[mission-2] [INFO] [1795525035.993348220] [mission]: [t=  98.5s] red: navigating to pre-push pose (1.38, -0.63, 61 deg), attempt 1
+[mission-2] [INFO] [1795525058.458863627] [mission]: [t= 119.9s] red: camera sees cube at (1.61, -0.10), estimate was (1.61, -0.21)
+[mission-2] [INFO] [1795525058.722126999] [mission]: [t= 120.2s] red: pushing (1.61, -0.10) -> (2.35, 1.15)
+[delivery_judge-1] [INFO] [1795525067.205680512] [delivery_judge]: JUDGE: red delivered at 128.3s (2/3) pos=(2.31,1.03)
+[mission-2] [INFO] [1795525072.812257992] [mission]: [t= 133.7s] red: cube now at (2.33, 1.17), 0.03 m from waypoint (seen)
+[mission-2] [INFO] [1795525072.812536325] [mission]: [t= 133.7s] red: DELIVERED
+[mission-2] [INFO] [1795525072.813790989] [mission]: [t= 133.7s] ===== BLUE cube =====
+[mission-2] [INFO] [1795525072.814130781] [mission]: [t= 133.7s] blue: navigating to pre-push pose (-1.88, -1.53, 50 deg), attempt 1
+[mission-2] [INFO] [1795525092.265968130] [mission]: [t= 152.4s] blue: camera sees cube at (-1.58, -1.12), estimate was (-1.60, -1.20)
+[mission-2] [INFO] [1795525092.501926788] [mission]: [t= 152.7s] blue: pushing (-1.58, -1.12) -> (-0.75, -0.20)
+[mission-2] [INFO] [1795525105.345723332] [mission]: [t= 165.0s] blue: cube now at (-0.78, -0.18), 0.04 m from waypoint (seen)
+[mission-2] [INFO] [1795525105.346200123] [mission]: [t= 165.0s] blue: navigating to pre-push pose (-1.36, -0.10, -8 deg), attempt 1
+[mission-2] [INFO] [1795525112.616137007] [mission]: [t= 171.7s] blue: camera sees cube at (-0.79, -0.17), estimate was (-0.78, -0.18)
+[mission-2] [INFO] [1795525112.715672931] [mission]: [t= 171.8s] blue: pushing (-0.79, -0.17) -> (1.60, -0.50)
+[mission-2] [INFO] [1795525132.301358082] [mission]: [t= 190.1s] blue: cube now at (1.61, -0.49), 0.02 m from waypoint (seen)
+[mission-2] [INFO] [1795525132.301668957] [mission]: [t= 190.1s] blue: navigating to pre-push pose (1.25, -0.16, -42 deg), attempt 1
+[mission-2] [INFO] [1795525138.898975414] [mission]: [t= 196.4s] blue: camera sees cube at (1.55, -0.57), estimate was (1.61, -0.49)
+[mission-2] [INFO] [1795525139.334927908] [mission]: [t= 196.8s] blue: pushing (1.55, -0.57) -> (2.35, -1.15)
+[delivery_judge-1] [INFO] [1795525145.164256692] [delivery_judge]: JUDGE: blue delivered at 202.4s (3/3) pos=(2.30,-1.05)
+[mission-2] [INFO] [1795525150.750741157] [mission]: [t= 207.8s] blue: cube now at (2.37, -1.11), 0.04 m from waypoint (seen)
+[mission-2] [INFO] [1795525150.759481565] [mission]: [t= 207.8s] blue: DELIVERED
+[mission-2] [INFO] [1795525150.762457395] [mission]: [t= 207.8s] MISSION END after 207.8s; delivered 3/3: green @ 39.3s, red @ 133.7s, blue @ 207.8s
+[INFO] [mission-2]: process has finished cleanly [pid 59119]
+[ERROR] [delivery_judge-1]: process has died [pid 59118, exit code -9, cmd '/home/ummugulsun/cse412_ws/install/cube_pusher/lib/cube_pusher/delivery_judge --ros-args --params-file /tmp/launch_params_3462q90g'].

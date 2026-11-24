@@ -1,0 +1,24 @@
+digraph S { rankdir=TB; nodesep=0.5; ranksep=0.35;
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", fontname="Helvetica", fontsize=10, color="#555555", width=2.4];
+  edge [fontname="Helvetica", fontsize=8, color="#5f6b7a", arrowsize=0.6];
+  start [shape=circle, label="", width=0.16, style=filled, fillcolor="#333333"];
+  done [shape=doublecircle, label="", width=0.12, style=filled, fillcolor="#333333"];
+  nav [label="1  NAVIGATE\nNav2 goal → pre-push pose", fillcolor="#f1eef8"];
+  per [label="2  PERCEIVE\ncamera median over 1.2 s", fillcolor="#eef7ee"];
+  push [label="3  APPROACH + PUSH\npure pursuit along push line", fillcolor="#fdf3e6"];
+  ver [label="4  BACK OFF + VERIFY\nreverse 0.30 m, re-detect cube"];
+  nxt [label="next waypoint?", shape=diamond, width=1.6, height=0.6];
+  corr [label="5  ZONE CHECK\ncube fully inside?", shape=box];
+  start -> nav [label=" next cube"];
+  nav -> per [label=" reached"];
+  nav:w -> nav:w [label="fail: back up 0.15 m\nretry (≤ 3)"];
+  per -> push [label=" on push line"];
+  per:e -> nav:e [label=" off line > 0.10 m"];
+  push -> ver;
+  ver:e -> nav:e [label=" error > tol: retry"];
+  ver -> nxt [label=" error ≤ tol"];
+  nxt:w -> nav:w [label="yes"];
+  nxt -> corr [label=" no"];
+  corr -> done [label=" yes"];
+  corr:e -> nav:e [label=" no: correction push"];
+}

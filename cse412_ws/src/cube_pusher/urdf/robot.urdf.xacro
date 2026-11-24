@@ -1,0 +1,277 @@
+<?xml version="1.0"?>
+<!--
+  CSE412 standard differential-drive robot.
+  Chassis 0.40 x 0.30 x 0.20 m, wheel diameter 0.10 m, wheel-centre separation 0.30 m,
+  one passive caster, fixed passive funnel pusher, 2D LiDAR (scan plane 0.25 m above ground),
+  forward RGB camera, wheel odometry (Gazebo DiffDrive system).
+-->
+<robot name="pusher_bot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===================== parameters ===================== -->
+  <xacro:property name="PI" value="3.14159265"/>
+  <xacro:property name="chassis_l" value="0.40"/>
+  <xacro:property name="chassis_w" value="0.30"/>
+  <xacro:property name="chassis_h" value="0.20"/>
+  <xacro:property name="ground_clearance" value="0.04"/>   <!-- chassis bottom above ground -->
+  <xacro:property name="wheel_r" value="0.05"/>
+  <xacro:property name="wheel_w" value="0.04"/>
+  <xacro:property name="wheel_sep" value="0.30"/>
+  <xacro:property name="caster_r" value="0.025"/>
+  <xacro:property name="caster_x" value="-0.15"/>
+  <xacro:property name="lidar_height" value="0.25"/>       <!-- scan plane above ground -->
+  <xacro:property name="cam_x" value="0.20"/>
+  <xacro:property name="cam_height" value="0.20"/>
+  <xacro:property name="cam_pitch" value="0.50"/>
+  <!-- pusher: plate face at x = 0.245 m, cube centre when held = 0.335 m -->
+  <xacro:property name="plate_x" value="0.23"/>
+  <xacro:property name="plate_t" value="0.03"/>
+  <xacro:property name="plate_w" value="0.30"/>
+  <xacro:property name="pusher_h" value="0.08"/>
+  <xacro:property name="lip_len" value="0.14"/>
+  <xacro:property name="lip_t" value="0.02"/>
+  <xacro:property name="lip_yaw" value="0.30"/>
+
+  <!-- base_link sits on the wheel axle, base_footprint on the ground -->
+  <xacro:property name="base_z" value="${wheel_r}"/>
+
+  <xacro:macro name="box_inertia" params="m x y z ox:=0">
+    <inertial>
+      <origin xyz="${ox} 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" ixy="0" ixz="0" iyy="${m*(x*x+z*z)/12}" iyz="0" izz="${m*(x*x+y*y)/12}"/>
+    </inertial>
+  </xacro:macro>
+
+  <material name="orange"><color rgba="1.0 0.55 0.1 1"/></material>
+  <material name="dark"><color rgba="0.15 0.15 0.15 1"/></material>
+  <material name="grey"><color rgba="0.6 0.6 0.6 1"/></material>
+  <material name="white"><color rgba="0.95 0.95 0.95 1"/></material>
+
+  <xacro:macro name="lip" params="sign">
+    <visual>
+      <origin xyz="${plate_t/2 + lip_len/2*cos(lip_yaw)} ${sign*(0.12 + lip_len/2*sin(lip_yaw))} 0" rpy="0 0 ${sign*lip_yaw}"/>
+      <geometry><box size="${lip_len} ${lip_t} ${pusher_h}"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin xyz="${plate_t/2 + lip_len/2*cos(lip_yaw)} ${sign*(0.12 + lip_len/2*sin(lip_yaw))} 0" rpy="0 0 ${sign*lip_yaw}"/>
+      <geometry><box size="${lip_len} ${lip_t} ${pusher_h}"/></geometry>
+    </collision>
+  </xacro:macro>
+
+  <!-- ===================== links ===================== -->
+  <link name="base_footprint"/>
+
+  <link name="base_link"/>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${base_z}"/>
+  </joint>
+
+  <!-- chassis -->
+  <link name="chassis">
+    <visual>
+      <geometry><box size="${chassis_l} ${chassis_w} ${chassis_h}"/></geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry><box size="${chassis_l} ${chassis_w} ${chassis_h}"/></geometry>
+    </collision>
+    <!-- centre of mass 6 cm behind the axle: the load stays on the rear caster, so the robot
+         never tips forward onto the pusher (which would drag on the floor and ruin odometry) -->
+    <xacro:box_inertia m="4.0" x="${chassis_l}" y="${chassis_w}" z="${chassis_h}" ox="-0.06"/>
+  </link>
+  <joint name="chassis_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+    <origin xyz="0 0 ${ground_clearance + chassis_h/2 - base_z}"/>
+  </joint>
+
+  <!-- drive wheels -->
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel">
+      <visual>
+        <origin rpy="${PI/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+        <material name="dark"/>
+      </visual>
+      <!-- sphere collision: the contact point stays at the wheel centre line, so the effective
+           track width equals wheel_sep (a cylinder touches the floor at its inner edge in
+           Gazebo, which made the robot turn 14% more than the odometry reported) -->
+      <collision>
+        <geometry><sphere radius="${wheel_r}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.3"/>
+        <inertia ixx="${0.3*(3*wheel_r*wheel_r+wheel_w*wheel_w)/12}" ixy="0" ixz="0"
+                 iyy="${0.3*wheel_r*wheel_r/2}" iyz="0"
+                 izz="${0.3*(3*wheel_r*wheel_r+wheel_w*wheel_w)/12}"/>
+      </inertial>
+    </link>
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="0 ${y} 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+    <gazebo reference="${side}_wheel">
+      <mu1>1.2</mu1><mu2>1.2</mu2>
+      <kp>1e6</kp><kd>100</kd>
+    </gazebo>
+  </xacro:macro>
+  <xacro:wheel side="left" y="${wheel_sep/2}"/>
+  <xacro:wheel side="right" y="${-wheel_sep/2}"/>
+
+  <!-- passive caster (frictionless sphere) -->
+  <link name="caster">
+    <visual><geometry><sphere radius="${caster_r}"/></geometry><material name="grey"/></visual>
+    <collision><geometry><sphere radius="${caster_r}"/></geometry></collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="${0.4*0.1*caster_r*caster_r}" ixy="0" ixz="0" iyy="${0.4*0.1*caster_r*caster_r}" iyz="0" izz="${0.4*0.1*caster_r*caster_r}"/>
+    </inertial>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster"/>
+    <origin xyz="${caster_x} 0 ${caster_r - base_z}"/>
+  </joint>
+  <gazebo reference="caster">
+    <mu1>0.0</mu1><mu2>0.0</mu2>
+  </gazebo>
+
+  <!-- fixed passive funnel pusher (plate + two flared lips), no moving parts -->
+  <link name="pusher">
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry><box size="${plate_t} ${plate_w} ${pusher_h}"/></geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0"/>
+      <geometry><box size="${plate_t} ${plate_w} ${pusher_h}"/></geometry>
+    </collision>
+    <xacro:lip sign="1"/>
+    <xacro:lip sign="-1"/>
+    <xacro:box_inertia m="0.2" x="0.15" y="${plate_w}" z="${pusher_h}"/>
+  </link>
+  <joint name="pusher_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="pusher"/>
+    <!-- pusher spans 0.01 .. 0.09 m above ground -->
+    <origin xyz="${plate_x} 0 ${0.01 + pusher_h/2 - base_z}"/>
+  </joint>
+  <gazebo reference="pusher">
+    <mu1>0.3</mu1><mu2>0.3</mu2>
+  </gazebo>
+
+  <!-- 2D LiDAR -->
+  <link name="lidar_link">
+    <visual><geometry><cylinder radius="0.035" length="0.03"/></geometry><material name="dark"/></visual>
+    <collision><geometry><cylinder radius="0.035" length="0.03"/></geometry></collision>
+    <xacro:box_inertia m="0.1" x="0.07" y="0.07" z="0.03"/>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 0 ${lidar_height - base_z}"/>
+  </joint>
+
+  <!-- RGB camera (camera_link: x forward; optical frame: z forward) -->
+  <link name="camera_link">
+    <visual><geometry><box size="0.02 0.06 0.03"/></geometry><material name="white"/></visual>
+    <xacro:box_inertia m="0.05" x="0.02" y="0.06" z="0.03"/>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="${cam_x} 0 ${cam_height - base_z}" rpy="0 ${cam_pitch} 0"/>
+  </joint>
+  <link name="camera_optical_link"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_link"/>
+    <origin rpy="${-PI/2} 0 ${-PI/2}"/>
+  </joint>
+
+  <!-- ===================== Gazebo sensors / systems ===================== -->
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <topic>scan</topic>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.30</min>
+          <max>8.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.005</stddev>
+        </noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="camera_link">
+    <sensor name="camera" type="camera">
+      <gz_frame_id>camera_optical_link</gz_frame_id>
+      <topic>camera/image_raw</topic>
+      <update_rate>15</update_rate>
+      <always_on>true</always_on>
+      <camera>
+        <horizontal_fov>1.3963</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>10.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_sep}</wheel_separation>
+      <wheel_radius>${wheel_r}</wheel_radius>
+      <odom_publish_frequency>30</odom_publish_frequency>
+      <max_linear_velocity>0.8</max_linear_velocity>
+      <min_linear_velocity>-0.8</min_linear_velocity>
+      <max_angular_velocity>1.5</max_angular_velocity>
+      <min_angular_velocity>-1.5</min_angular_velocity>
+      <max_linear_acceleration>1.5</max_linear_acceleration>
+      <min_linear_acceleration>-1.5</min_linear_acceleration>
+      <max_angular_acceleration>4.0</max_angular_acceleration>
+      <min_angular_acceleration>-4.0</min_angular_acceleration>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+</robot>
