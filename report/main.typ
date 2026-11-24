@@ -36,36 +36,40 @@
 #show link: set text(fill: accent)
 
 // ------------------------------------------------------------------ title page
-#page(margin: (x: 2.4cm, y: 2.2cm), numbering: none)[
+#page(paper: "a4", margin: (x: 2.5cm, y: 2.5cm), numbering: none)[
   #set par(justify: false)
-  #set text(hyphenate: false)
+  #set text(font: "Helvetica Neue", hyphenate: false)
   #align(center)[
-    #text(font: "Helvetica Neue", size: 11pt, fill: luma(80))[ISTANBUL HEALTH AND TECHNOLOGY UNIVERSITY \ Faculty of Engineering and Natural Sciences · Department of Computer Engineering]
-    #v(2.0cm)
-    #text(font: "Helvetica Neue", size: 12pt, fill: accent, weight: "bold")[CSE412 / BYM412 ROBOTICS · TERM PROJECT]
-    #v(0.5cm)
-    #text(font: "Helvetica Neue", size: 24pt, weight: "bold")[Autonomous Object-Pushing \ Challenge]
-    #v(0.3cm)
-    #text(size: 13pt, style: "italic")[SLAM, Nav2 navigation and camera-guided cube pushing \ with a differential-drive robot in Gazebo Harmonic]
-    #v(1.3cm)
-    #line(length: 40%, stroke: 0.6pt + accent)
-    #v(0.5cm)
-    #table(columns: (auto, auto, auto), stroke: none, align: left, inset: (x: 10pt, y: 5pt),
-      table.header([Team member], [Student ID], [Main responsibility]),
-      [Ümmügülsün Türkmen], [230611056], [architecture, software, testing, report],
-      todo[TEAMMATE NAME], todo[STUDENT ID], todo[ROLE],
-    )
-    #v(0.4cm)
-    #line(length: 40%, stroke: 0.6pt + accent)
     #v(1.2cm)
-    #text(size: 11pt)[Instructor: Dr. Öğr. Üyesi Abdurrahman Bayrak \ Fall Semester 2026–2027 · Submitted 6 December 2026]
+    #image("figures/istun_logo.png", width: 5.2cm)
+    #v(1.6cm)
+    #text(size: 13pt, weight: "bold")[ISTANBUL HEALTH AND TECHNOLOGY UNIVERSITY]
+    #v(0.35cm)
+    #text(size: 11pt, weight: "bold")[Faculty of Engineering and Natural Sciences]
+    #v(0.2cm)
+    #text(size: 11pt, weight: "bold")[Department of Computer Engineering]
+    #v(1.3cm)
+    #text(size: 12pt, weight: "bold")[CSE412 / BYM412 Robotics · Term Project Report]
+    #v(1.0cm)
+    #text(size: 11pt)[*Project Title:* Autonomous Object-Pushing Challenge]
+    #v(0.2cm)
+    #text(size: 10pt, style: "italic", fill: luma(70))[SLAM, Nav2 navigation and camera-guided cube pushing in Gazebo Harmonic]
+    #v(1.2cm)
+    #text(size: 11pt, weight: "bold")[Prepared by:]
+    #v(0.3cm)
+    #text(size: 11pt)[ÜMMÜGÜLSÜN TÜRKMEN 230611056]
+    #v(1.3cm)
+    #text(size: 11pt)[*Instructor:* Dr. Öğr. Üyesi Abdurrahman Bayrak]
+    #v(0.2cm)
+    #text(size: 11pt)[Fall Semester 2026–2027 · 6 December 2026]
   ]
-  #v(1fr)
-  #set par(justify: true)
-  #block(fill: luma(246), inset: 12pt, radius: 3pt, width: 100%)[
-    #set text(size: 9.5pt)
-    #text(font: "Helvetica Neue", weight: "bold", fill: accent)[Abstract.]
-    We present a complete ROS 2 Jazzy / Gazebo Harmonic solution to the course's autonomous
+]
+
+#page(paper: "a4", margin: (x: 2.2cm, y: 2.6cm), numbering: none)[
+  #v(2cm)
+  #align(center, text(font: "Helvetica Neue", size: 14pt, weight: "bold", fill: accent)[Abstract])
+  #v(0.6cm)
+  We present a complete ROS 2 Jazzy / Gazebo Harmonic solution to the course's autonomous
     object-pushing challenge. A 0.40 × 0.30 m differential-drive robot with a fixed funnel pusher,
     a 2D LiDAR and an RGB camera first maps the 6 × 4 m arena with SLAM Toolbox, then localises on
     the saved map with AMCL and navigates with Nav2. A camera detector estimates the cube positions
@@ -77,7 +81,8 @@
     ground-truth localisation error stayed below #cm(calc.max(..R.map(r => r.loc_max_m)), d: 0) cm. The report documents
     the design, the configuration, quantitative results against Gazebo ground truth, and the
     six problems found during integration together with their fixes.
-  ]
+  #v(0.8cm)
+  #text(font: "Helvetica Neue", size: 9.5pt)[*Keywords:* ROS 2 Jazzy, Gazebo Harmonic, SLAM Toolbox, Nav2, AMCL, Keepout Filter, colour detection, non-prehensile pushing, differential-drive robot.]
 ]
 
 #set page(paper: "a4", margin: (x: 2.2cm, top: 2.3cm, bottom: 2.3cm), numbering: "1",
@@ -127,12 +132,11 @@ starts, and only a cube that lies fully inside its correct zone scores.
     [R8], [8-min autonomous mission, full delivery], [`mission.py` state machine, referee (§6, §7)],
   )) <tab:req>
 
-== Team and division of work
-#figure(caption: [Contribution of each team member.],
+== Contribution
+#figure(caption: [Work carried out in the project.],
   table(columns: (auto, 1fr), align: left,
     table.header([Member], [Contribution]),
     [Ümmügülsün Türkmen \ 230611056], [System architecture; robot URDF/Xacro and Gazebo world; SLAM Toolbox and Nav2 configuration; colour detector; mission state machine and push planning; evaluation tooling; VM set-up, integration testing and debugging; technical report.],
-    todo[TEAMMATE NAME \ STUDENT ID], todo[CONTRIBUTION (e.g. test runs, video recording and editing, presentation slides).],
   )) <tab:team>
 
 // ================================================================== 2
