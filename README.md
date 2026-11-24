@@ -27,14 +27,14 @@ Three recorded runs, fully autonomous, compared with Gazebo ground truth:
 | Map accuracy | mean 1.6 cm from the true walls |
 
 The full technical report, with architecture, parameters, equations and the problems we
-solved along the way, is in [`report/report.pdf`](report/report.pdf).
+solved along the way, is in [`report/report.pdf`](report/report.pdf); the presentation slides are in [`report/presentation.pdf`](report/presentation.pdf).
 
 ## What is inside
 
 ```
 cse412_ws/src/cube_pusher/   the ROS 2 package (see its README for details)
   urdf/  worlds/  config/  maps/  launch/  rviz/  cube_pusher/*.py
-report/                      technical report (Typst source + PDF), figures, data, eval tools
+report/                      technical report (Typst source + PDF), slides, figures, data, eval tools
 scripts/setup_ros2_jazzy.sh  one-shot installer for ROS 2 Jazzy + Gazebo Harmonic on Ubuntu 24.04
 ```
 
