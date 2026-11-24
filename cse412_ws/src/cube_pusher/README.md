@@ -7,16 +7,18 @@ detecting the cubes.
 
 ## Software stack (one complete stack, no mixing)
 
-| Component | Version |
+| Component | Exact version used |
 |---|---|
-| Ubuntu | 24.04 LTS (Noble), arm64 VM (UTM on Apple silicon) |
-| ROS 2 | Jazzy Jalisco (`ros-jazzy-desktop`) |
-| Gazebo | Harmonic (gz-sim 8, via `ros-jazzy-ros-gz`) |
-| SLAM Toolbox | `ros-jazzy-slam-toolbox` |
-| Nav2 | `ros-jazzy-navigation2` |
-| OpenCV / cv_bridge | `python3-opencv`, `ros-jazzy-cv-bridge` |
+| Ubuntu | 24.04.5 LTS (Noble), arm64 VM (UTM on Apple silicon) |
+| ROS 2 | Jazzy Jalisco, `ros-jazzy-desktop` 0.11.0, `rclpy` 7.1.13 |
+| Gazebo | Harmonic, Gazebo Sim 8.15.0 (`ros-jazzy-gz-sim-vendor` 0.0.13) |
+| ros_gz | `ros-jazzy-ros-gz-sim` / `ros-jazzy-ros-gz-bridge` 1.0.25 |
+| SLAM Toolbox | `ros-jazzy-slam-toolbox` 2.8.5 |
+| Nav2 | `ros-jazzy-navigation2` 1.3.14 (AMCL, NavFn, Regulated Pure Pursuit 1.3.14) |
+| OpenCV / cv_bridge | `python3-opencv` 4.6.0, `ros-jazzy-cv-bridge` 4.1.0 |
+| Xacro / robot_state_publisher | 2.1.1 / 3.3.4 |
 
-The exact package versions are listed in `versions.txt`, which is generated with
+The full list of ROS package versions is in `versions.txt` (workspace root), generated with
 `dpkg -l | grep ros-jazzy`.
 
 ## Package structure

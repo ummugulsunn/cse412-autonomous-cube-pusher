@@ -138,6 +138,8 @@ starts, and only a cube that lies fully inside its correct zone scores.
   )) <tab:req>
 
 #if mate == none [== Contribution] else [== Team and division of work]
+@tab:team summarises who did what in the project.
+
 #figure(caption: if mate == none [Work carried out in the project.] else [Contribution of each team member.],
   table(columns: (auto, 1fr), align: left,
     table.header([Member], [Contribution]),
@@ -159,6 +161,8 @@ segments.
 #figure(placement: auto, image("figures/arch.svg", width: 88%), caption: [Node graph and data flow during the autonomous mission. Dotted: evaluation only.]) <fig:arch>
 
 == Node responsibilities
+@tab:nodes lists every node with its role and its main inputs and outputs.
+
 #figure(caption: [Nodes, their role, inputs and outputs.],
   table(columns: (auto, 1.25fr, 1fr, 1fr), align: left,
     table.header([Node], [Role], [Subscribes / uses], [Publishes / provides]),
@@ -181,7 +185,7 @@ segments.
 == Interfaces
 The communication patterns follow the course's guidance: continuous data as *topics*,
 long-running goals with feedback as an *action*, and configuration and life-cycle control as
-*services/parameters*.
+*services/parameters*. @tab:if lists the main interfaces.
 
 #figure(caption: [Main interfaces.],
   table(columns: (auto, auto, auto, 1fr), align: left,
@@ -207,6 +211,9 @@ coordinates without any conversion.
 #figure(placement: auto, image("figures/tf.svg", width: 100%), caption: [TF tree of the robot during the mission.]) <fig:tf>
 
 == Launch structure
+The system is started by four launch files (@tab:launch). Short timer delays make sure each
+node starts only after the nodes it depends on are up.
+
 #figure(caption: [Launch files and start-up sequence.],
   table(columns: (auto, 1fr), align: left,
     table.header([Launch file], [Starts]),
@@ -220,7 +227,7 @@ coordinates without any conversion.
 = Gazebo World and Robot
 
 == Arena
-The world `worlds/arena.sdf` reproduces the official layout exactly (@tab:arena, @fig:gz).
+The world `worlds/arena.sdf` reproduces the official layout exactly (@tab:arena, @fig:gzstart).
 
 #figure(caption: [Arena geometry (arena frame, metres).],
   table(columns: (auto, 1fr), align: left,
@@ -233,7 +240,7 @@ The world `worlds/arena.sdf` reproduces the official layout exactly (@tab:arena,
     [Start pose], [(−2.4, −1.4), yaw 0],
   )) <tab:arena>
 
-#figure(placement: auto, image("figures/fig_gazebo_final.png", width: 78%), caption: [Gazebo Harmonic world at the end of a mission: all three cubes inside their target zones.]) <fig:gz>
+#figure(placement: auto, image("figures/fig_gazebo_start.png", width: 78%), caption: [Gazebo Harmonic world at the start of mapping: cubes at their official start positions, pastel target zones on the right, robot leaving the start corner.]) <fig:gzstart>
 
 == Robot model
 The robot (`urdf/robot.urdf.xacro`, @fig:robot) is parameterised with Xacro properties, so every
@@ -264,6 +271,8 @@ $b_"eff"$ to ≈ 0.263 m. By @eq:dd the robot then turned $b / b_"eff" approx 1.
 its odometry assumed. Sphere wheel collisions fix the contact point.
 
 == Sensors
+@tab:sensors summarises the three simulated sensors.
+
 #figure(caption: [Simulated sensors.],
   table(columns: (auto, 1fr, auto), align: left,
     table.header([Sensor], [Configuration], [Frame]),
@@ -305,6 +314,9 @@ prior, and publishes `map → odom` every 20 ms. All nodes run on simulation tim
 (`use_sim_time: true`), so TF look-ups are consistent with the sensor timestamps.
 
 == Key parameters
+@tab:slam lists the SLAM Toolbox parameters that differ from the defaults or matter most,
+with the reason for each value.
+
 #figure(caption: [Main SLAM Toolbox parameters (`config/slam_toolbox.yaml`).],
   table(columns: (auto, auto, 1fr), align: (left, center, left),
     table.header([Parameter], [Value], [Rationale]),
@@ -318,6 +330,10 @@ prior, and publishes `map → odom` every 20 ms. All nodes run on simulation tim
   )) <tab:slam>
 
 == Resulting map
+@fig:growth shows how the map grows along the scripted route.
+
+#figure(placement: auto, image("data/fig_map_growth.png", width: 100%), caption: [Map built by SLAM Toolbox at four moments of the mapping run; the 19-waypoint route ends after about 160 s, so the last panel is the final map (robot path in orange, current pose as a dot).]) <fig:growth>
+
 The saved map (@fig:map) has #M.map.cells.at(0) × #M.map.cells.at(1) cells at #M.map.resolution m/cell. We compared every occupied cell with the
 true wall geometry from the SDF file (@fig:mapacc):
 - mean distance to the true wall surface: #cm(M.map.occ_dist_mean_m) cm, about a third of a cell;
@@ -336,7 +352,7 @@ true wall geometry from the SDF file (@fig:mapacc):
 == Localisation with AMCL
 `map_server` loads `arena.yaml`. AMCL uses the differential motion model and the likelihood-field
 laser model, and starts at the official start pose (`set_initial_pose: true`), so no manual
-"2D Pose Estimate" is needed.
+"2D Pose Estimate" is needed. @tab:amcl lists the main parameters.
 
 #figure(caption: [Main AMCL parameters.],
   table(columns: (auto, auto, 1fr), align: (left, center, left),
@@ -370,6 +386,8 @@ The mask is republished whenever an estimate changes, so the costmaps follow the
 move.
 
 == Planner, controller and behaviours
+@tab:ctrl lists the planner, controller and goal-checker settings.
+
 #figure(caption: [Planner, controller and goal-checker parameters.],
   table(columns: (auto, auto, 1fr), align: (left, center, left),
     table.header([Parameter], [Value], [Rationale]),
@@ -427,7 +445,7 @@ noise, and the largest connected component of each colour is kept if its area is
 camera intrinsics and $(R, t)$ the pose of `camera_optical_link` in `map` from TF. The viewing
 ray is intersected with the floor $z = 0$:
 $ bold(d) = R K^(-1) vec(u, v, 1), quad s = - t_z / d_z, quad bold(p) = t + s bold(d). $ <eq:ray>
-The bottom-centre pixel is the cube's near bottom edge, so the cube centre is half a cube
+The bottom-centre pixel is the cube's near bottom edge, so the cube centre (@eq:centre) is half a cube
 ($a = 0.18$ m) further along the horizontal ray direction:
 $ bold(c) = bold(p)_(x y) + a / 2 dot bold(d)_(x y) / norm(bold(d)_(x y)). $ <eq:centre>
 
@@ -445,7 +463,7 @@ Both of the last two checks target the same failure: if the bottom edge of a cub
 when the occluder is another cube. The size check catches a large error from any occluder, because the blob
 then looks too wide for the estimated distance.
 
-*4. Fusion in the mission.* The mission takes the *median* of the fresh detections within a
+*4. Fusion in the mission.* @fig:cam shows the detector output in RViz. The mission takes the *median* of the fresh detections within a
 1.2 s window, gated to ±0.45 m around the expected cube position.
 
 #figure(grid(columns: 2, gutter: 8pt, image("figures/fig_camera_red.png"), image("figures/fig_camera_blue.png")),
@@ -518,7 +536,7 @@ This was checked offline against the wall geometry.
 During a push the robot base follows the line $bold(B)(s) = bold(C) + hat(bold(d)) (s - h)$
 with a pure-pursuit law. Here $s$ is the progress along the line and $e_perp$ the signed lateral
 error. The look-ahead point lies 0.30 m ahead on the line, and $e_theta$ is the heading error
-towards it. The commands are
+towards it. The commands (@eq:push) are
 $ omega = "clip"(2.5 e_theta, plus.minus 0.6 "rad/s"), quad v = v_"phase" dot max(0.3, cos e_theta), $ <eq:push>
 with three speed phases:
 - $v_"phase"$ = 0.12 m/s until contact;
@@ -561,13 +579,15 @@ An evaluation recorder, not part of the robot, logged:
     [mean ± sd], [#fmt(mean(R.map(r => r.judge.green))) ± #fmt(sd(R.map(r => r.judge.green)))], [#fmt(mean(R.map(r => r.judge.red))) ± #fmt(sd(R.map(r => r.judge.red)))], [#fmt(mean(R.map(r => r.judge.blue))) ± #fmt(sd(R.map(r => r.judge.blue)))], [#R.map(r => r.delivered).sum()/#(3 * R.len())], [#fmt(mean(R.map(r => r.mission_time))) ± #fmt(sd(R.map(r => r.mission_time)))], [#fmt(mean(R.map(r => r.path_length_m))) m],
   )) <tab:results>
 
-All three cubes were delivered in every run (@tab:results, @fig:timeline):
+All three cubes were delivered in every run (@tab:results, @fig:timeline, @fig:gz):
 - the whole mission used #fmt(mean(R.map(r => r.mission_time)) / 4.8, d: 0) % of the time limit on average;
 - the spread between runs is a few seconds;
 - in total, #R.map(r => r.nav_goals - r.nav_failures).sum() of the #R.map(r => r.nav_goals).sum() Nav2 pre-push goals succeeded.
 
 The robot base never came closer than #cm(calc.min(..R.map(r => r.min_base_to_wall_m)), d: 0) cm to a wall. Final cube offsets from the zone centres
 are in @tab:final; all are well inside the ±21 cm limit of @eq:deliv.
+
+#figure(placement: auto, image("figures/fig_gazebo_final.png", width: 72%), caption: [Gazebo at the end of a mission: all three cubes fully inside their target zones.]) <fig:gz>
 
 #figure(placement: auto, image("data/fig_timeline.png", width: 100%), caption: [Delivery timeline of each recorded run (ground-truth referee).]) <fig:timeline>
 
@@ -592,12 +612,15 @@ completed. The first full run delivered only the green cube (1/3). The red and b
 were aborted 893 times by the controller's collision check. After the keepout fix (issue 4
 below), every run delivered 3/3:
 - two headless runs: 212.7 s and 208.4 s;
-- one run with the Gazebo GUI and RViz open.
+- one run with the Gazebo GUI and RViz open: 183.3 s.
 
 Together with the recorded runs in @tab:results, the cube-pushing mission succeeded in every run
 since that fix.
 
 == Issues encountered and solutions
+@tab:issues lists the problems found during integration, in the order they were found. Each row
+gives the symptom, the root cause and the fix, together with the evidence that the fix worked.
+
 #figure(caption: [Problems found during integration, their root causes and fixes.],
   table(columns: (auto, 1fr, 1.15fr, 1fr), align: left,
     table.header([\#], [Symptom], [Root cause], [Fix and evidence]),
@@ -618,6 +641,8 @@ Two environment issues were also solved:
 = Reproduction Instructions
 
 == Software versions
+@tab:versions lists the versions of the course-announced stack used for all results in this report.
+
 #figure(caption: [Software versions used (full list in `versions.txt`).],
   table(columns: (1fr, auto), align: (left, left),
     table.header([Component], [Version]),
@@ -627,7 +652,7 @@ Two environment issues were also solved:
     [`ros-jazzy-ros-gz-sim` / `ros-gz-bridge`], [1.0.25],
     [`ros-jazzy-slam-toolbox`], [2.8.5],
     [`ros-jazzy-navigation2` (incl. AMCL, RPP)], [1.3.14],
-    [`ros-jazzy-cv-bridge`], [4.1.0],
+    [`ros-jazzy-cv-bridge` / `python3-opencv`], [4.1.0 / 4.6.0],
     [`ros-jazzy-xacro` / `robot-state-publisher`], [2.1.1 / 3.3.4],
   )) <tab:versions>
 
