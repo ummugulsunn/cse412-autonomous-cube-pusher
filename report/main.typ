@@ -66,7 +66,7 @@
     #v(1.3cm)
     #text(size: 11pt)[*Instructor:* Dr. Öğr. Üyesi Abdurrahman Bayrak]
     #v(0.2cm)
-    #text(size: 11pt)[Fall Semester 2026–2027 · 6 December 2026]
+    #text(size: 11pt)[Fall Semester 2026–2027 · December 2026]
   ]
 ]
 
